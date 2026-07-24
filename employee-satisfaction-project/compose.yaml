@@ -1,0 +1,15 @@
+services:
+
+  backend:
+    image: rizwanahmeddev/employee-satisfaction-api
+    container_name: backend
+    ports:
+      - "8000:8000"
+
+  frontend:
+    image: rizwanahmeddev/employee-satisfaction-frontend
+    container_name: frontend
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
