@@ -14,6 +14,9 @@
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=for-the-badge&logo=plotly&logoColor=white)](https://matplotlib.org/)
 [![Seaborn](https://img.shields.io/badge/Seaborn-Visualization-3776AB?style=for-the-badge)](https://seaborn.pydata.org/)
 [![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Classification-blueviolet?style=for-the-badge)](#)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Data Cleaning](https://img.shields.io/badge/Data-Cleaning-2E8B57?style=for-the-badge)](#)
 [![EDA](https://img.shields.io/badge/EDA-Exploratory%20Analysis-0EA5E9?style=for-the-badge)](#)
 [![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red?style=for-the-badge)](#)
@@ -236,19 +239,40 @@ The **Decision Tree** model (best performer) was evaluated using the following m
 [![Scikit--Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](#)
 [![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)](#)
 [![Joblib](https://img.shields.io/badge/Joblib-Model%20Persistence-4B8BBE?style=flat-square)](#)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](#)
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](#)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](#)
+[![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](#)
 
 - **Pandas & NumPy** — Data loading, cleaning, and manipulation
 - **Matplotlib & Seaborn** — Visualization and exploratory data analysis
 - **Scikit-Learn** — Label encoding, scaling, train-test split, model training, and evaluation
 - **Joblib** — Saving and loading the trained model, encoder, and scaler
 - **Jupyter Notebook** — Interactive development environment
+- **FastAPI** — Backend REST API handling validation, encoding, scaling, model inference, and prediction responses
+- **Streamlit** — Frontend web application for collecting user input and displaying predictions
+- **Docker** — Containerizing the backend and frontend services independently
+- **Docker Compose** — Orchestrating and networking the backend and frontend containers together
 
 ---
 
 ## 📁 Project Structure
 
 ```
-Employee-Job-Satisfaction-Prediction/
+employee-job-satisfaction-prediction/
+│
+├── backend/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   ├── main.py                 # FastAPI app — validation, encoding, scaling, inference
+│   └── model/
+│       ├── employee_satisfaction_model.pkl
+│       ├── department_encoder.pkl
+│       └── scaler.pkl
+│
+├── frontend/
+│   ├── Dockerfile
+│   └── app.py                  # Streamlit app — collects input, calls backend API
 │
 ├── dataset/
 │   └── NGC_Employee_Job_Satisfaction_Messy_Dataset_1000Rows.csv
@@ -256,21 +280,35 @@ Employee-Job-Satisfaction-Prediction/
 ├── notebook/
 │   └── employee_satisfication_prediction.ipynb
 │
-├── model/
-│   ├── employee_satisfaction_model.pkl
-│   ├── department_encoder.pkl
-│   └── scaler.pkl
-│
 ├── images/
 │   └── (EDA charts, confusion matrix, feature importance plots)
 │
-├── requirements.txt
+├── docker-compose.yml           # Orchestrates backend + frontend services
+├── .gitignore
 └── README.md
 ```
 
 ---
 
+## 🏗️ Application Architecture
+
+The application now follows a decoupled, containerized architecture. The Streamlit frontend never loads the ML model directly — all validation, encoding, scaling, and inference are handled by the FastAPI backend.
+
+```
+User → Streamlit Frontend → FastAPI Backend → ML Model → Prediction Response
+```
+
+- **Streamlit Frontend** — Collects employee details from the user and sends a prediction request to the backend
+- **FastAPI Backend** — Validates the input, applies encoding and scaling, runs model inference, and returns the prediction
+- **Docker Compose** — Builds and runs both services together on a shared network, so the frontend can reach the backend simply by its service name (`backend`)
+
+---
+
 ## 🚀 Installation
+
+There are two ways to work with this project: the traditional Python/Jupyter workflow (for exploring the notebook and retraining the model) and the **Docker Compose workflow** (for running the complete FastAPI + Streamlit application). Docker Compose is the recommended way to run the full application.
+
+### Option 1: Traditional Python / Jupyter Workflow
 
 ```bash
 # Clone the repository
@@ -286,6 +324,37 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
+### Option 2: Docker Compose Workflow (Recommended)
+
+See the **Run with Docker Compose** section below for full setup instructions.
+
+---
+
+## 🐳 Run with Docker Compose
+
+The complete application (FastAPI backend + Streamlit frontend) can be run with a single command using Docker Compose.
+
+**Prerequisites:** Docker must be installed on your machine.
+
+```bash
+# Clone the repository
+git clone https://github.com/rizwanahmed786508/Employee-Job-Satisfaction-Prediction.git
+
+# Navigate to the root directory containing docker-compose.yml
+cd employee-job-satisfaction-prediction
+
+# Build and start both services
+docker compose up
+```
+
+Once the containers are running:
+
+- **Streamlit Frontend** → [http://localhost:8501](http://localhost:8501)
+- **FastAPI Backend** → runs on port `8000`
+- **Swagger API Docs** → [http://localhost:8000/docs](http://localhost:8000/docs)
+
+Docker Compose automatically creates a shared network for the two services, so the frontend can reach the backend at `http://backend:8000` without any manual network configuration — there's no need to expose or hardcode IP addresses.
+
 ---
 
 ## ▶️ Usage
@@ -294,6 +363,7 @@ jupyter notebook
 2. Run all cells sequentially to reproduce data cleaning, EDA, feature engineering, model training, and evaluation.
 3. The trained model, encoder, and scaler are saved as `.pkl` files using Joblib.
 4. Use the prediction section of the notebook to input new employee details (department, age, experience, salary, work-life balance, manager support, and promotion status) and generate a predicted satisfaction rating (1–5), along with its corresponding label (e.g., "Very Dissatisfied" to "Highly Satisfied").
+5. Alternatively, once the app is running via Docker Compose, open the Streamlit frontend in your browser, enter the employee details in the form, and submit — the request is sent to the FastAPI backend, which returns the predicted satisfaction rating.
 
 ---
 
@@ -301,7 +371,7 @@ jupyter notebook
 
 - 📊 Use real organizational employee survey data
 - 🎛️ Perform hyperparameter tuning to further improve model performance
-- 🌐 Deploy the model using Streamlit for an interactive web application
+- ☁️ Deploy the Dockerized application to a cloud platform (e.g., AWS) for public access
 - 📈 Build a Power BI dashboard for HR analytics
 - 🔍 Add SHAP explainability for transparent, interpretable predictions
 - 🧠 Compare results against deep learning approaches
