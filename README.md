@@ -17,6 +17,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-Images-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://hub.docker.com/r/rizwanahmeddev/employee-satisfaction-api)
 [![Data Cleaning](https://img.shields.io/badge/Data-Cleaning-2E8B57?style=for-the-badge)](#)
 [![EDA](https://img.shields.io/badge/EDA-Exploratory%20Analysis-0EA5E9?style=for-the-badge)](#)
 [![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red?style=for-the-badge)](#)
@@ -254,6 +255,15 @@ The **Decision Tree** model (best performer) was evaluated using the following m
 - **Docker** — Containerizing the backend and frontend services independently
 - **Docker Compose** — Orchestrating and networking the backend and frontend containers together
 
+### 🐋 Docker Hub Images
+
+Pre-built, production-ready images for this project are published on Docker Hub:
+
+| Service | Docker Hub Repository |
+|---|---|
+| 🔧 Backend API | [rizwanahmeddev/employee-satisfaction-api](https://hub.docker.com/r/rizwanahmeddev/employee-satisfaction-api) |
+| 🎨 Frontend | [rizwanahmeddev/employee-satisfaction-frontend](https://hub.docker.com/r/rizwanahmeddev/employee-satisfaction-frontend) |
+
 ---
 
 ## 📁 Project Structure
@@ -329,7 +339,7 @@ jupyter notebook notebook/employee_satisfication_prediction.ipynb
 
 ### Option 2: Docker Compose Workflow (Recommended)
 
-See the **Run with Docker Compose** section below for full setup instructions.
+See the **Run with Docker Compose** and **Run with Docker Hub Images** sections below for full setup instructions.
 
 ---
 
@@ -360,13 +370,63 @@ Docker Compose automatically creates a shared network for the two services, so t
 
 ---
 
+## 🐳 Run with Docker Hub Images
+
+Prefer not to build the images locally? The backend and frontend are also published as pre-built images on Docker Hub, so you can run the full application without cloning the source or building anything yourself.
+
+- 🔧 [Backend Docker Image](https://hub.docker.com/r/rizwanahmeddev/employee-satisfaction-api) — `rizwanahmeddev/employee-satisfaction-api`
+- 🎨 [Frontend Docker Image](https://hub.docker.com/r/rizwanahmeddev/employee-satisfaction-frontend) — `rizwanahmeddev/employee-satisfaction-frontend`
+
+**Step 1 — Pull the images:**
+
+```bash
+docker pull rizwanahmeddev/employee-satisfaction-api:latest
+docker pull rizwanahmeddev/employee-satisfaction-frontend:latest
+```
+
+**Step 2 — Point `docker-compose.yml` to the pulled images** instead of building locally:
+
+```yaml
+services:
+
+  backend:
+    image: rizwanahmeddev/employee-satisfaction-api:latest
+    container_name: backend
+    ports:
+      - "8000:8000"
+
+  frontend:
+    image: rizwanahmeddev/employee-satisfaction-frontend:latest
+    container_name: frontend
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+```
+
+**Step 3 — Start the application:**
+
+```bash
+docker compose up
+```
+
+Once running, the same URLs apply as with the local-build workflow:
+
+- **Streamlit Frontend** → [http://localhost:8501](http://localhost:8501)
+- **FastAPI Backend** → [http://localhost:8000](http://localhost:8000)
+- **Swagger API Documentation** → [http://localhost:8000/docs](http://localhost:8000/docs)
+
+Just like the local-build setup, Docker Compose automatically creates a shared network for the two services, and the frontend communicates with the backend using the Docker Compose service name `http://backend:8000`. With this approach, there is **no need to build the Docker images manually** — Compose simply pulls and runs the published Docker Hub images directly.
+
+---
+
 ## ▶️ Usage
 
 1. Open `employee_satisfication_prediction.ipynb` in Jupyter Notebook.
 2. Run all cells sequentially to reproduce data cleaning, EDA, feature engineering, model training, and evaluation.
 3. The trained model, encoders, and scaler are saved as `.pkl` files using Joblib.
 4. Use the prediction section of the notebook to input new employee details (department, age, experience, salary, work-life balance, manager support, and promotion status) and generate a predicted satisfaction rating (1–5), along with its corresponding label (e.g., "Very Dissatisfied" to "Highly Satisfied").
-5. Alternatively, once the app is running via Docker Compose, open the Streamlit frontend in your browser, enter the employee details in the form, and submit — the request is sent to the FastAPI backend, which returns the predicted satisfaction rating.
+5. Alternatively, once the app is running via Docker Compose (either built locally or pulled from Docker Hub), open the Streamlit frontend in your browser, enter the employee details in the form, and submit — the request is sent to the FastAPI backend, which returns the predicted satisfaction rating.
 
 ---
 
@@ -407,34 +467,34 @@ This project demonstrates how predictive modeling can directly support HR functi
 ## 📸 Project Screenshots
 
 ### 🧹 Data Distribution
-![Data Distribution](images/distribution.png)
+![Data Distribution](employee-satisfaction-project/images/distribution.png)
 
 ### 📈 Missing Values Heatmap
-![Missing Values](images/missing_values_heatmap.png)
+![Missing Values](employee-satisfaction-project/images/missing_values_heatmap.png)
 
 ### 🔥 Correlation Heatmap
-![Correlation Heatmap](images/feature_correlation_heatmap.png)
+![Correlation Heatmap](employee-satisfaction-project/images/feature_correlation_heatmap.png)
 
 ### 📉 Salary Distribution
-![Salary Distribution](images/salary_distribution.png)
+![Salary Distribution](employee-satisfaction-project/images/salary_distribution.png)
 
 ### 👥 Department Distribution
-![Department Distribution](images/department_distribution.png)
+![Department Distribution](employee-satisfaction-project/images/department_distribution.png)
 
 ### ⭐ Satisfaction Distribution
-![Satisfaction Distribution](images/satisfaction_distribution.png)
+![Satisfaction Distribution](employee-satisfaction-project/images/satisfaction_distribution.png)
 
 ### 🤖 Model Comparison
-![Model Comparison](images/model_comparison.png)
+![Model Comparison](employee-satisfaction-project/images/model_comparison.png)
 
 ### 🎯 Feature Importance
-![Feature Importance](images/feature_importance.png)
+![Feature Importance](employee-satisfaction-project/images/feature_importance.png)
 
 ### 📊 Confusion Matrix
-![Confusion Matrix](images/confusion_matrix.png)
+![Confusion Matrix](employee-satisfaction-project/images/confusion_matrix.png)
 
 ### ✅ Prediction Output
-![Prediction Output](images/prediction_output.png)
+![Prediction Output](employee-satisfaction-project/images/prediction_output.png)
 
 ---
 
