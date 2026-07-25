@@ -265,15 +265,15 @@ employee-job-satisfaction-prediction/
 │   ├── Dockerfile
 │   ├── requirements.txt
 │   ├── main.py                 # FastAPI app — validation, encoding, scaling, inference
-│   └── model/
-│       ├── employee_satisfaction_model.pkl
-│       ├── department_encoder.pkl
-│       └── scaler.pkl
-│
+│   ├── employee_satisfaction_model.pkl
+│   ├── department_encoder.pkl
+│   └── scaler.pkl
+│   └── feature_columns.pkl
+│   └── scaler.pkl
 ├── frontend/
 │   ├── Dockerfile
 │   └── app.py                  # Streamlit app — collects input, calls backend API
-│
+│   └── requirements.txt    
 ├── dataset/
 │   └── NGC_Employee_Job_Satisfaction_Messy_Dataset_1000Rows.csv
 │
