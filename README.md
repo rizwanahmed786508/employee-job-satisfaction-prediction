@@ -407,34 +407,34 @@ This project demonstrates how predictive modeling can directly support HR functi
 ## 📸 Project Screenshots
 
 ### 🧹 Data Distribution
-![Data Distribution](images/distribution.png)
+![Data Distribution](employee-satisfaction-project/images/distribution.png)
 
 ### 📈 Missing Values Heatmap
-![Missing Values](images/missing_values_heatmap.png)
+![Missing Values](employee-satisfaction-project/images/missing_values_heatmap.png)
 
 ### 🔥 Correlation Heatmap
-![Correlation Heatmap](images/feature_correlation_heatmap.png)
+![Correlation Heatmap](employee-satisfaction-project/images/feature_correlation_heatmap.png)
 
 ### 📉 Salary Distribution
-![Salary Distribution](images/salary_distribution.png)
+![Salary Distribution](employee-satisfaction-project/images/salary_distribution.png)
 
 ### 👥 Department Distribution
-![Department Distribution](images/department_distribution.png)
+![Department Distribution](employee-satisfaction-project/images/department_distribution.png)
 
 ### ⭐ Satisfaction Distribution
-![Satisfaction Distribution](images/satisfaction_distribution.png)
+![Satisfaction Distribution](employee-satisfaction-project/images/satisfaction_distribution.png)
 
 ### 🤖 Model Comparison
-![Model Comparison](images/model_comparison.png)
+![Model Comparison](employee-satisfaction-project/images/model_comparison.png)
 
 ### 🎯 Feature Importance
-![Feature Importance](images/feature_importance.png)
+![Feature Importance](employee-satisfaction-project/images/feature_importance.png)
 
 ### 📊 Confusion Matrix
-![Confusion Matrix](images/confusion_matrix.png)
+![Confusion Matrix](employee-satisfaction-project/images/confusion_matrix.png)
 
 ### ✅ Prediction Output
-![Prediction Output](images/prediction_output.png)
+![Prediction Output](employee-satisfaction-project/images/prediction_output.png)
 
 ---
 
