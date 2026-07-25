@@ -405,34 +405,34 @@ This project demonstrates how predictive modeling can directly support HR functi
 ## 📸 Project Screenshots
 
 ### 🧹 Data Distribution
-![Data Distribution](employee-job-satisfaction-prediction/images/distribution.png)
+![Data Distribution](employee-satisfaction-project/images/distribution.png)
 
 ### 📈 Missing Values Heatmap
-![Missing Values](employee-job-satisfaction-prediction/images/missing_values_heatmap.png)
+![Missing Values](employee-satisfaction-project/images/missing_values_heatmap.png)
 
 ### 🔥 Correlation Heatmap
-![Correlation Heatmap](employee-job-satisfaction-prediction/images/feature_correlation_heatmap.png.png)
+![Correlation Heatmap](employee-satisfaction-project/images/feature_correlation_heatmap.png.png)
 
 ### 📉 Salary Distribution
-![Salary Distribution](employee-job-satisfaction-prediction/images/salary_distribution.png)
+![Salary Distribution](employee-satisfaction-project/images/salary_distribution.png)
 
 ### 👥 Department Distribution
-![Department Distribution](employee-job-satisfaction-prediction/images/department_distribution.png)
+![Department Distribution](employee-satisfaction-project/images/department_distribution.png)
 
 ### ⭐ Satisfaction Distribution
-![Satisfaction Distribution](employee-job-satisfaction-prediction/images/satisfaction_distribution.png)
+![Satisfaction Distribution](employee-satisfaction-project/images/satisfaction_distribution.png)
 
 ### 🤖 Model Comparison
-![Model Comparison](employee-job-satisfaction-prediction/images/model_comparison.png)
+![Model Comparison](employee-satisfaction-project/images/model_comparison.png)
 
 ### 🎯 Feature Importance
-![Feature Importance](employee-job-satisfaction-prediction/images/feature_importance.png)
+![Feature Importance](employee-satisfaction-project/images/feature_importance.png)
 
 ### 📊 Confusion Matrix
-![Confusion Matrix](employee-job-satisfaction-prediction/images/confusion_matrix.png)
+![Confusion Matrix](employee-satisfaction-project/images/confusion_matrix.png)
 
 ### ✅ Prediction Output
-![Prediction Output](employee-job-satisfaction-prediction/images/prediction_output.png)
+![Prediction Output](employee-satisfaction-project/images/prediction_output.png)
 ---
 
 ## 👤 Author
@@ -445,6 +445,8 @@ Software Engineering Student &nbsp;|&nbsp; Machine Learning Engineer &nbsp;|&nbs
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rizwanahmed786508)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rizwanahmed78)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rizwanmb310@gmail.com)
+[![Kaggle](https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/rizwanahmedlund)
 
 </div>
 
