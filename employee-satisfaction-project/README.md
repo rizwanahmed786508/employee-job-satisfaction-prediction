@@ -6,7 +6,7 @@
 
 <br>
 
-[![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.14.4-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-Numerical%20Computing-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
@@ -14,11 +14,14 @@
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=for-the-badge&logo=plotly&logoColor=white)](https://matplotlib.org/)
 [![Seaborn](https://img.shields.io/badge/Seaborn-Visualization-3776AB?style=for-the-badge)](https://seaborn.pydata.org/)
 [![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Classification-blueviolet?style=for-the-badge)](#)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Data Cleaning](https://img.shields.io/badge/Data-Cleaning-2E8B57?style=for-the-badge)](#)
 [![EDA](https://img.shields.io/badge/EDA-Exploratory%20Analysis-0EA5E9?style=for-the-badge)](#)
 [![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red?style=for-the-badge)](#)
 [![GitHub Stars](https://img.shields.io/github/stars/rizwanahmed786508/Employee-Job-Satisfaction-Prediction?style=for-the-badge&color=yellow)](https://github.com/rizwanahmed786508)
-[![Last Commit](https://img.shields.io/badge/Last%20Commit-2026-informational?style=for-the-badge)](#)
+[![Last Commit](https://img.shields.io/github/last-commit/rizwanahmed786508/Employee-Job-Satisfaction-Prediction?style=for-the-badge)](https://github.com/rizwanahmed786508/Employee-Job-Satisfaction-Prediction)
 [![Repo Size](https://img.shields.io/badge/Repo%20Size-Lightweight-blue?style=for-the-badge)](#)
 
 </div>
@@ -84,7 +87,8 @@ flowchart TD
 |---|---|
 | **Original Records** | 1,030 |
 | **Records After Cleaning** | 984 |
-| **Total Features** | 9 |
+| **Total Columns** | 9 |
+| **Input Features** | 7 |
 | **Target Variable** | `Satisfaction_Rating` (scale of 1–5) |
 | **Missing Values (Department)** | 39 |
 | **Missing Values (Salary_PKR)** | 44 |
@@ -96,7 +100,6 @@ flowchart TD
 
 | Column | Description |
 |---|---|
-| `Employee_ID` | Unique identifier for each employee |
 | `Department` | Department the employee belongs to |
 | `Age` | Age of the employee |
 | `Experience_Years` | Total years of work experience |
@@ -149,7 +152,7 @@ The following visualizations were created to understand the dataset and extract 
   - `Department` converted into numeric values
   - `Promotion_Last_2Y` (Yes/No) converted into numeric values
 - **Feature Selection**
-  - `X` — all columns except `Employee_ID` and `Satisfaction_Rating`
+  - `X` — `input features excluding Employee_ID and Satisfaction_Rating`
   - `y` — `Satisfaction_Rating` (target variable)
 - **Train-Test Split** — 80% training data, 20% testing data (`random_state=42` for reproducibility)
 - **Feature Scaling** — `StandardScaler` applied to normalize feature values before model training
@@ -236,19 +239,42 @@ The **Decision Tree** model (best performer) was evaluated using the following m
 [![Scikit--Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](#)
 [![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)](#)
 [![Joblib](https://img.shields.io/badge/Joblib-Model%20Persistence-4B8BBE?style=flat-square)](#)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](#)
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](#)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](#)
+[![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](#)
 
 - **Pandas & NumPy** — Data loading, cleaning, and manipulation
 - **Matplotlib & Seaborn** — Visualization and exploratory data analysis
 - **Scikit-Learn** — Label encoding, scaling, train-test split, model training, and evaluation
-- **Joblib** — Saving and loading the trained model, encoder, and scaler
+- **Joblib** — Saving and loading the trained model, encoders, and scaler
 - **Jupyter Notebook** — Interactive development environment
+- **FastAPI** — Backend REST API handling validation, encoding, scaling, model inference, and prediction responses
+- **Streamlit** — Frontend web application for collecting user input and displaying predictions
+- **Docker** — Containerizing the backend and frontend services independently
+- **Docker Compose** — Orchestrating and networking the backend and frontend containers together
 
 ---
 
 ## 📁 Project Structure
 
 ```
-Employee-Job-Satisfaction-Prediction/
+employee-job-satisfaction-prediction/
+│
+├── backend/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   ├── main.py                     # FastAPI app — validation, encoding, scaling, inference
+│   ├── employee_satisfaction_model.pkl
+│   ├── department_encoder.pkl
+│   ├── promotion_encoder.pkl
+│   ├── feature_columns.pkl
+│   └── scaler.pkl
+│
+├── frontend/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── app.py                      # Streamlit app — collects input, calls backend API
 │
 ├── dataset/
 │   └── NGC_Employee_Job_Satisfaction_Messy_Dataset_1000Rows.csv
@@ -256,21 +282,37 @@ Employee-Job-Satisfaction-Prediction/
 ├── notebook/
 │   └── employee_satisfication_prediction.ipynb
 │
-├── model/
-│   ├── employee_satisfaction_model.pkl
-│   ├── department_encoder.pkl
-│   └── scaler.pkl
-│
 ├── images/
 │   └── (EDA charts, confusion matrix, feature importance plots)
 │
-├── requirements.txt
+├── docker-compose.yml               # Orchestrates backend + frontend services
+├── .gitignore
 └── README.md
 ```
 
 ---
 
+## 🏗️ Application Architecture
+
+The application now follows a decoupled, containerized architecture. The Streamlit frontend never loads the ML model directly — all validation, encoding, scaling, and inference are handled by the FastAPI backend.
+
+```
+User → Streamlit Frontend → FastAPI Backend → ML Model → Prediction Response
+```
+
+- **Streamlit Frontend** — Collects employee details from the user and sends a prediction request to the backend
+- **FastAPI Backend** — Validates the input, applies encoding and scaling, runs model inference, and returns the prediction
+- **Docker Compose** — Builds and runs both services together on a shared network, so the frontend can reach the backend simply by its service name (`backend`)
+
+---
+
 ## 🚀 Installation
+
+There are two ways to work with this project: the traditional Python/Jupyter workflow (for exploring the notebook and retraining the model) and the **Docker Compose workflow** (for running the complete FastAPI + Streamlit application). Docker Compose is the recommended way to run the full application.
+
+### Option 1: Traditional Python / Jupyter Workflow
+
+> **Note:** This repo doesn't ship a single root-level `requirements.txt` — dependencies live separately under `backend/requirements.txt` and `frontend/requirements.txt`. To explore and re-run the notebook, install the notebook dependencies directly:
 
 ```bash
 # Clone the repository
@@ -279,12 +321,42 @@ git clone https://github.com/rizwanahmed786508/Employee-Job-Satisfaction-Predict
 # Navigate to the project directory
 cd Employee-Job-Satisfaction-Prediction
 
-# Install dependencies
-pip install -r requirements.txt
+pip install pandas numpy matplotlib seaborn scikit-learn joblib jupyter
 
 # Launch Jupyter Notebook
-jupyter notebook
+jupyter notebook notebook/employee_satisfication_prediction.ipynb
 ```
+
+### Option 2: Docker Compose Workflow (Recommended)
+
+See the **Run with Docker Compose** section below for full setup instructions.
+
+---
+
+## 🐳 Run with Docker Compose
+
+The complete application (FastAPI backend + Streamlit frontend) can be run with a single command using Docker Compose.
+
+**Prerequisites:** Docker must be installed on your machine.
+
+```bash
+# Clone the repository
+git clone https://github.com/rizwanahmed786508/Employee-Job-Satisfaction-Prediction.git
+
+# Navigate to the root directory containing docker-compose.yml
+cd Employee-Job-Satisfaction-Prediction
+
+# Build and start both services
+docker compose up
+```
+
+Once the containers are running:
+
+- **Streamlit Frontend** → [http://localhost:8501](http://localhost:8501)
+- **FastAPI Backend** → runs on port `8000`
+- **Swagger API Docs** → [http://localhost:8000/docs](http://localhost:8000/docs)
+
+Docker Compose automatically creates a shared network for the two services, so the frontend can reach the backend at `http://backend:8000` without any manual network configuration — there's no need to expose or hardcode IP addresses.
 
 ---
 
@@ -292,8 +364,9 @@ jupyter notebook
 
 1. Open `employee_satisfication_prediction.ipynb` in Jupyter Notebook.
 2. Run all cells sequentially to reproduce data cleaning, EDA, feature engineering, model training, and evaluation.
-3. The trained model, encoder, and scaler are saved as `.pkl` files using Joblib.
+3. The trained model, encoders, and scaler are saved as `.pkl` files using Joblib.
 4. Use the prediction section of the notebook to input new employee details (department, age, experience, salary, work-life balance, manager support, and promotion status) and generate a predicted satisfaction rating (1–5), along with its corresponding label (e.g., "Very Dissatisfied" to "Highly Satisfied").
+5. Alternatively, once the app is running via Docker Compose, open the Streamlit frontend in your browser, enter the employee details in the form, and submit — the request is sent to the FastAPI backend, which returns the predicted satisfaction rating.
 
 ---
 
@@ -301,7 +374,7 @@ jupyter notebook
 
 - 📊 Use real organizational employee survey data
 - 🎛️ Perform hyperparameter tuning to further improve model performance
-- 🌐 Deploy the model using Streamlit for an interactive web application
+- ☁️ Deploy the Dockerized application to a cloud platform (e.g., AWS) for public access
 - 📈 Build a Power BI dashboard for HR analytics
 - 🔍 Add SHAP explainability for transparent, interpretable predictions
 - 🧠 Compare results against deep learning approaches
@@ -331,38 +404,38 @@ This project demonstrates how predictive modeling can directly support HR functi
 - Saving and reusing trained models for future predictions using Joblib
 - Understanding the complete, end-to-end Machine Learning pipeline from raw data to prediction
 
-
 ## 📸 Project Screenshots
 
 ### 🧹 Data Distribution
-![Data Distribution](employee-job-satisfaction-prediction/images/distribution.png)
+![Data Distribution](images/distribution.png)
 
 ### 📈 Missing Values Heatmap
-![Missing Values](employee-job-satisfaction-prediction/images/missing_values_heatmap.png)
+![Missing Values](images/missing_values_heatmap.png)
 
 ### 🔥 Correlation Heatmap
-![Correlation Heatmap](employee-job-satisfaction-prediction/images/feature_correlation_heatmap.png.png)
+![Correlation Heatmap](images/feature_correlation_heatmap.png)
 
 ### 📉 Salary Distribution
-![Salary Distribution](employee-job-satisfaction-prediction/images/salary_distribution.png)
+![Salary Distribution](images/salary_distribution.png)
 
 ### 👥 Department Distribution
-![Department Distribution](employee-job-satisfaction-prediction/images/department_distribution.png)
+![Department Distribution](images/department_distribution.png)
 
 ### ⭐ Satisfaction Distribution
-![Satisfaction Distribution](employee-job-satisfaction-prediction/images/satisfaction_distribution.png)
+![Satisfaction Distribution](images/satisfaction_distribution.png)
 
 ### 🤖 Model Comparison
-![Model Comparison](employee-job-satisfaction-prediction/images/model_comparison.png)
+![Model Comparison](images/model_comparison.png)
 
 ### 🎯 Feature Importance
-![Feature Importance](employee-job-satisfaction-prediction/images/feature_importance.png)
+![Feature Importance](images/feature_importance.png)
 
 ### 📊 Confusion Matrix
-![Confusion Matrix](employee-job-satisfaction-prediction/images/confusion_matrix.png)
+![Confusion Matrix](images/confusion_matrix.png)
 
 ### ✅ Prediction Output
-![Prediction Output](employee-job-satisfaction-prediction/images/prediction_output.png)
+![Prediction Output](images/prediction_output.png)
+
 ---
 
 ## 👤 Author
@@ -375,6 +448,8 @@ Software Engineering Student &nbsp;|&nbsp; Machine Learning Engineer &nbsp;|&nbs
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rizwanahmed786508)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rizwanahmed78)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rizwanmb310@gmail.com)
+[![Kaggle](https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/rizwanahmedlund)
 
 </div>
 
