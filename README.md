@@ -6,7 +6,7 @@
 
 <br>
 
-[![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.14.4-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-Numerical%20Computing-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
@@ -21,7 +21,7 @@
 [![EDA](https://img.shields.io/badge/EDA-Exploratory%20Analysis-0EA5E9?style=for-the-badge)](#)
 [![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red?style=for-the-badge)](#)
 [![GitHub Stars](https://img.shields.io/github/stars/rizwanahmed786508/Employee-Job-Satisfaction-Prediction?style=for-the-badge&color=yellow)](https://github.com/rizwanahmed786508)
-[![Last Commit](https://img.shields.io/badge/Last%20Commit-2026-informational?style=for-the-badge)](#)
+[![Last Commit](https://img.shields.io/github/last-commit/rizwanahmed786508/Employee-Job-Satisfaction-Prediction?style=for-the-badge)](https://github.com/rizwanahmed786508/Employee-Job-Satisfaction-Prediction)
 [![Repo Size](https://img.shields.io/badge/Repo%20Size-Lightweight-blue?style=for-the-badge)](#)
 
 </div>
@@ -87,7 +87,8 @@ flowchart TD
 |---|---|
 | **Original Records** | 1,030 |
 | **Records After Cleaning** | 984 |
-| **Total Features** | 9 |
+| **Total Columns** | 9 |
+| **Input Features** | 7 |
 | **Target Variable** | `Satisfaction_Rating` (scale of 1–5) |
 | **Missing Values (Department)** | 39 |
 | **Missing Values (Salary_PKR)** | 44 |
@@ -99,7 +100,6 @@ flowchart TD
 
 | Column | Description |
 |---|---|
-| `Employee_ID` | Unique identifier for each employee |
 | `Department` | Department the employee belongs to |
 | `Age` | Age of the employee |
 | `Experience_Years` | Total years of work experience |
@@ -152,7 +152,7 @@ The following visualizations were created to understand the dataset and extract 
   - `Department` converted into numeric values
   - `Promotion_Last_2Y` (Yes/No) converted into numeric values
 - **Feature Selection**
-  - `X` — all columns except `Employee_ID` and `Satisfaction_Rating`
+  - `X` — `input features excluding Employee_ID and Satisfaction_Rating`
   - `y` — `Satisfaction_Rating` (target variable)
 - **Train-Test Split** — 80% training data, 20% testing data (`random_state=42` for reproducibility)
 - **Feature Scaling** — `StandardScaler` applied to normalize feature values before model training
@@ -247,7 +247,7 @@ The **Decision Tree** model (best performer) was evaluated using the following m
 - **Pandas & NumPy** — Data loading, cleaning, and manipulation
 - **Matplotlib & Seaborn** — Visualization and exploratory data analysis
 - **Scikit-Learn** — Label encoding, scaling, train-test split, model training, and evaluation
-- **Joblib** — Saving and loading the trained model, encoder, and scaler
+- **Joblib** — Saving and loading the trained model, encoders, and scaler
 - **Jupyter Notebook** — Interactive development environment
 - **FastAPI** — Backend REST API handling validation, encoding, scaling, model inference, and prediction responses
 - **Streamlit** — Frontend web application for collecting user input and displaying predictions
@@ -264,16 +264,18 @@ employee-job-satisfaction-prediction/
 ├── backend/
 │   ├── Dockerfile
 │   ├── requirements.txt
-│   ├── main.py                 # FastAPI app — validation, encoding, scaling, inference
+│   ├── main.py                     # FastAPI app — validation, encoding, scaling, inference
 │   ├── employee_satisfaction_model.pkl
 │   ├── department_encoder.pkl
+│   ├── promotion_encoder.pkl
+│   ├── feature_columns.pkl
 │   └── scaler.pkl
-│   └── feature_columns.pkl
-│   └── scaler.pkl
+│
 ├── frontend/
 │   ├── Dockerfile
-│   └── app.py                  # Streamlit app — collects input, calls backend API
-│   └── requirements.txt    
+│   ├── requirements.txt
+│   └── app.py                      # Streamlit app — collects input, calls backend API
+│
 ├── dataset/
 │   └── NGC_Employee_Job_Satisfaction_Messy_Dataset_1000Rows.csv
 │
@@ -283,7 +285,7 @@ employee-job-satisfaction-prediction/
 ├── images/
 │   └── (EDA charts, confusion matrix, feature importance plots)
 │
-├── docker-compose.yml           # Orchestrates backend + frontend services
+├── docker-compose.yml               # Orchestrates backend + frontend services
 ├── .gitignore
 └── README.md
 ```
@@ -310,6 +312,8 @@ There are two ways to work with this project: the traditional Python/Jupyter wor
 
 ### Option 1: Traditional Python / Jupyter Workflow
 
+> **Note:** This repo doesn't ship a single root-level `requirements.txt` — dependencies live separately under `backend/requirements.txt` and `frontend/requirements.txt`. To explore and re-run the notebook, install the notebook dependencies directly:
+
 ```bash
 # Clone the repository
 git clone https://github.com/rizwanahmed786508/Employee-Job-Satisfaction-Prediction.git
@@ -317,11 +321,10 @@ git clone https://github.com/rizwanahmed786508/Employee-Job-Satisfaction-Predict
 # Navigate to the project directory
 cd Employee-Job-Satisfaction-Prediction
 
-# Install dependencies
-pip install -r requirements.txt
+pip install pandas numpy matplotlib seaborn scikit-learn joblib jupyter
 
 # Launch Jupyter Notebook
-jupyter notebook
+jupyter notebook notebook/employee_satisfication_prediction.ipynb
 ```
 
 ### Option 2: Docker Compose Workflow (Recommended)
@@ -341,7 +344,7 @@ The complete application (FastAPI backend + Streamlit frontend) can be run with 
 git clone https://github.com/rizwanahmed786508/Employee-Job-Satisfaction-Prediction.git
 
 # Navigate to the root directory containing docker-compose.yml
-cd employee-job-satisfaction-prediction
+cd Employee-Job-Satisfaction-Prediction
 
 # Build and start both services
 docker compose up
@@ -361,7 +364,7 @@ Docker Compose automatically creates a shared network for the two services, so t
 
 1. Open `employee_satisfication_prediction.ipynb` in Jupyter Notebook.
 2. Run all cells sequentially to reproduce data cleaning, EDA, feature engineering, model training, and evaluation.
-3. The trained model, encoder, and scaler are saved as `.pkl` files using Joblib.
+3. The trained model, encoders, and scaler are saved as `.pkl` files using Joblib.
 4. Use the prediction section of the notebook to input new employee details (department, age, experience, salary, work-life balance, manager support, and promotion status) and generate a predicted satisfaction rating (1–5), along with its corresponding label (e.g., "Very Dissatisfied" to "Highly Satisfied").
 5. Alternatively, once the app is running via Docker Compose, open the Streamlit frontend in your browser, enter the employee details in the form, and submit — the request is sent to the FastAPI backend, which returns the predicted satisfaction rating.
 
@@ -401,38 +404,38 @@ This project demonstrates how predictive modeling can directly support HR functi
 - Saving and reusing trained models for future predictions using Joblib
 - Understanding the complete, end-to-end Machine Learning pipeline from raw data to prediction
 
-
 ## 📸 Project Screenshots
 
 ### 🧹 Data Distribution
-![Data Distribution](employee-satisfaction-project/images/distribution.png)
+![Data Distribution](images/distribution.png)
 
 ### 📈 Missing Values Heatmap
-![Missing Values](employee-satisfaction-project/images/missing_values_heatmap.png)
+![Missing Values](images/missing_values_heatmap.png)
 
 ### 🔥 Correlation Heatmap
-![Correlation Heatmap](employee-satisfaction-project/images/feature_correlation_heatmap.png.png)
+![Correlation Heatmap](images/feature_correlation_heatmap.png)
 
 ### 📉 Salary Distribution
-![Salary Distribution](employee-satisfaction-project/images/salary_distribution.png)
+![Salary Distribution](images/salary_distribution.png)
 
 ### 👥 Department Distribution
-![Department Distribution](employee-satisfaction-project/images/department_distribution.png)
+![Department Distribution](images/department_distribution.png)
 
 ### ⭐ Satisfaction Distribution
-![Satisfaction Distribution](employee-satisfaction-project/images/satisfaction_distribution.png)
+![Satisfaction Distribution](images/satisfaction_distribution.png)
 
 ### 🤖 Model Comparison
-![Model Comparison](employee-satisfaction-project/images/model_comparison.png)
+![Model Comparison](images/model_comparison.png)
 
 ### 🎯 Feature Importance
-![Feature Importance](employee-satisfaction-project/images/feature_importance.png)
+![Feature Importance](images/feature_importance.png)
 
 ### 📊 Confusion Matrix
-![Confusion Matrix](employee-satisfaction-project/images/confusion_matrix.png)
+![Confusion Matrix](images/confusion_matrix.png)
 
 ### ✅ Prediction Output
-![Prediction Output](employee-satisfaction-project/images/prediction_output.png)
+![Prediction Output](images/prediction_output.png)
+
 ---
 
 ## 👤 Author
