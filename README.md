@@ -18,6 +18,7 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-Images-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://hub.docker.com/r/rizwanahmeddev/employee-satisfaction-api)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-Minikube-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://minikube.sigs.k8s.io/docs/)
 [![Data Cleaning](https://img.shields.io/badge/Data-Cleaning-2E8B57?style=for-the-badge)](#)
 [![EDA](https://img.shields.io/badge/EDA-Exploratory%20Analysis-0EA5E9?style=for-the-badge)](#)
 [![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red?style=for-the-badge)](#)
@@ -244,6 +245,8 @@ The **Decision Tree** model (best performer) was evaluated using the following m
 [![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](#)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](#)
 [![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](#)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](#)
+[![Minikube](https://img.shields.io/badge/Minikube-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](#)
 
 - **Pandas & NumPy** — Data loading, cleaning, and manipulation
 - **Matplotlib & Seaborn** — Visualization and exploratory data analysis
@@ -254,6 +257,7 @@ The **Decision Tree** model (best performer) was evaluated using the following m
 - **Streamlit** — Frontend web application for collecting user input and displaying predictions
 - **Docker** — Containerizing the backend and frontend services independently
 - **Docker Compose** — Orchestrating and networking the backend and frontend containers together
+- **Kubernetes (Minikube)** — Deploying and orchestrating the containerized backend and frontend as Pods/Services on a local Kubernetes cluster
 
 ### 🐋 Docker Hub Images
 
@@ -286,6 +290,12 @@ employee-job-satisfaction-prediction/
 │   ├── requirements.txt
 │   └── app.py                      # Streamlit app — collects input, calls backend API
 │
+├── k8s/
+│   ├── backend-deployment.yaml     # Kubernetes Deployment for the backend (FastAPI + ML model)
+│   ├── backend-service.yaml        # ClusterIP Service exposing the backend inside the cluster
+│   ├── frontend-deployment.yaml    # Kubernetes Deployment for the frontend (Streamlit)
+│   └── frontend-service.yaml       # NodePort Service exposing the frontend to the user
+│
 ├── dataset/
 │   └── NGC_Employee_Job_Satisfaction_Messy_Dataset_1000Rows.csv
 │
@@ -314,11 +324,13 @@ User → Streamlit Frontend → FastAPI Backend → ML Model → Prediction Resp
 - **FastAPI Backend** — Validates the input, applies encoding and scaling, runs model inference, and returns the prediction
 - **Docker Compose** — Builds and runs both services together on a shared network, so the frontend can reach the backend simply by its service name (`backend`)
 
+This same decoupled design carries over into the Kubernetes deployment described below, with Docker Compose services replaced by Kubernetes Deployments and Services.
+
 ---
 
 ## 🚀 Installation
 
-There are two ways to work with this project: the traditional Python/Jupyter workflow (for exploring the notebook and retraining the model) and the **Docker Compose workflow** (for running the complete FastAPI + Streamlit application). Docker Compose is the recommended way to run the full application.
+There are two ways to work with this project: the traditional Python/Jupyter workflow (for exploring the notebook and retraining the model) and the **Docker Compose workflow** (for running the complete FastAPI + Streamlit application). Docker Compose is the recommended way to run the full application locally. For a Kubernetes-based local deployment, see the **Kubernetes Deployment with Minikube** section below.
 
 ### Option 1: Traditional Python / Jupyter Workflow
 
@@ -340,6 +352,10 @@ jupyter notebook notebook/employee_satisfication_prediction.ipynb
 ### Option 2: Docker Compose Workflow (Recommended)
 
 See the **Run with Docker Compose** and **Run with Docker Hub Images** sections below for full setup instructions.
+
+### Option 3: Kubernetes / Minikube Workflow
+
+See the **Kubernetes Deployment with Minikube** section below for full setup instructions.
 
 ---
 
@@ -420,6 +436,156 @@ Just like the local-build setup, Docker Compose automatically creates a shared n
 
 ---
 
+## ☸️ Kubernetes Deployment with Minikube
+
+In addition to Docker Compose, this project has been **successfully deployed and tested on a local Kubernetes cluster using Minikube**. This demonstrates how the same containerized backend and frontend services can be orchestrated using Kubernetes primitives (Deployments, Pods, and Services) instead of Docker Compose — a step closer to how the application would be managed in a real cluster environment.
+
+> **Note:** This Kubernetes setup was built and verified **locally using Minikube for learning and testing purposes only**. It is **not** deployed to a production or cloud-managed cluster.
+
+### Why Kubernetes / Minikube?
+
+Docker Compose works well for running the two containers together on a single machine, but it doesn't reflect how containerized applications are typically operated at scale. Kubernetes was introduced into this project to:
+
+- Practice deploying a multi-service ML application (frontend + backend) as independent **Pods** managed by **Deployments**
+- Understand how internal service-to-service communication works using Kubernetes **Services** (`ClusterIP`) instead of Docker Compose's default network
+- Understand how an application is exposed to external users using a **NodePort** Service
+- Gain hands-on experience with core Kubernetes objects (Deployment, Pod, Service) using **Minikube** as a lightweight, local, single-node cluster
+- Build a foundation for future cloud-based Kubernetes deployment (e.g., AKS, EKS, GKE)
+
+### Kubernetes Architecture
+
+The Kubernetes setup mirrors the same decoupled frontend/backend design used in Docker Compose, but each service is managed by its own **Deployment** and exposed through its own **Service**:
+
+| Component | Kubernetes Object | Purpose |
+|---|---|---|
+| Frontend Deployment | `Deployment` | Manages the Streamlit frontend Pod(s), ensuring the desired number of replicas stay running |
+| Frontend Pod | `Pod` | Runs the Streamlit frontend container |
+| Frontend Service | `Service (NodePort)` | Exposes the frontend outside the cluster so the user can access it in a browser |
+| Backend Deployment | `Deployment` | Manages the FastAPI backend Pod(s), ensuring the desired number of replicas stay running |
+| Backend Pod | `Pod` | Runs the FastAPI backend container, including the ML model, encoders, and scaler |
+| Backend Service | `Service (ClusterIP)` | Exposes the backend **internally within the cluster only**, so the frontend Pod can reach it |
+
+```mermaid
+flowchart TD
+    U[👤 User Browser] -->|NodePort| FS[🌐 Frontend Service - NodePort]
+    FS --> FP[🎨 Frontend Pod - Streamlit]
+    FP -->|http://backend:8000| BS[🔒 Backend Service - ClusterIP]
+    BS --> BP[🔧 Backend Pod - FastAPI]
+    BP --> M[🤖 ML Model]
+    M --> R[🔮 Prediction Response]
+    R --> FP
+    FP --> U
+```
+
+### Communication Flow
+
+The end-to-end request flow inside the Minikube cluster is as follows:
+
+```
+User → Frontend Service (NodePort) → Frontend Pod (Streamlit)
+     → Backend Service (ClusterIP) → Backend Pod (FastAPI)
+     → ML Model → Prediction Response
+```
+
+1. The **user** accesses the app through the Frontend Service's NodePort URL (provided by `minikube service frontend`).
+2. The **Frontend Service** routes the request to the running **Frontend Pod** (Streamlit app).
+3. The **Frontend Pod** sends the employee input data to the backend over the internal cluster network.
+4. The **Backend Service** (ClusterIP) routes that internal request to the running **Backend Pod** (FastAPI app).
+5. The **Backend Pod** validates the input, applies encoding/scaling, and runs inference using the trained **ML Model**.
+6. The **prediction response** flows back through the Backend Service → Frontend Pod → Frontend Service → User.
+
+### Frontend-to-Backend Communication
+
+Inside the cluster, the frontend does not use `localhost` or a hardcoded IP address to reach the backend. Instead, it uses the **Kubernetes Service name** for the backend, which Kubernetes automatically resolves via internal DNS:
+
+```python
+API_URL = "http://backend:8000"
+```
+
+Here, `backend` is the **name of the Backend ClusterIP Service** defined in `k8s/backend-service.yaml`. Kubernetes' internal DNS automatically resolves `backend` to the correct Pod IP(s), so the frontend can reliably reach the backend regardless of which node or Pod it is scheduled on — the same principle used by Docker Compose's service-name networking, just implemented through Kubernetes Service discovery instead.
+
+### Minikube Deployment Steps
+
+**Prerequisites:** `minikube`, `kubectl`, and Docker must be installed, and the backend/frontend images must already be built (locally or pulled from Docker Hub).
+
+**Step 1 — Start Minikube:**
+
+```bash
+minikube start
+```
+
+**Step 2 — Load the Docker images into Minikube's local image cache:**
+
+```bash
+minikube image load rizwanahmeddev/employee-satisfaction-api:latest
+minikube image load rizwanahmeddev/employee-satisfaction-frontend:latest
+```
+
+**Step 3 — Deploy the backend (Deployment + ClusterIP Service):**
+
+```bash
+kubectl apply -f k8s/backend-deployment.yaml
+kubectl apply -f k8s/backend-service.yaml
+```
+
+**Step 4 — Deploy the frontend (Deployment + NodePort Service):**
+
+```bash
+kubectl apply -f k8s/frontend-deployment.yaml
+kubectl apply -f k8s/frontend-service.yaml
+```
+
+**Step 5 — Verify that the Pods are running:**
+
+```bash
+kubectl get pods
+```
+
+**Step 6 — Verify that the Services were created correctly:**
+
+```bash
+kubectl get services
+```
+
+**Step 7 — Open the frontend in the browser via Minikube:**
+
+```bash
+minikube service frontend
+```
+
+This command opens the Streamlit frontend (exposed through the NodePort Service) directly in the default browser, tunneling to the correct Minikube node port.
+
+### ✅ Local Testing Result
+
+This Kubernetes setup was **successfully built and tested end-to-end on a local Minikube cluster**:
+
+- Both the backend and frontend Pods started and reached a `Running` state
+- The Frontend Service (NodePort) was reachable from the host machine via `minikube service frontend`
+- The Frontend Pod successfully communicated with the Backend Pod through the `http://backend:8000` ClusterIP Service
+- Employee details submitted through the Streamlit UI were correctly sent to the FastAPI backend, processed by the trained ML model, and a **predicted satisfaction rating was returned and displayed successfully**
+
+This confirms the containerized ML application works correctly when orchestrated by Kubernetes, in addition to Docker Compose.
+
+> ⚠️ **Scope note:** This deployment was performed and verified **only on a local Minikube cluster** for learning/testing purposes. No cloud provider, ingress controller, or production-grade cluster (e.g., AKS, EKS, GKE) was used or claimed.
+
+### Docker Compose vs. Kubernetes (Minikube) — In This Project
+
+| Aspect | Docker Compose | Kubernetes (Minikube) |
+|---|---|---|
+| **Orchestration unit** | Containers, managed together via `docker-compose.yml` | Pods, managed by Deployments |
+| **Scaling** | Manual, limited to `docker compose up --scale` | Native support for replica counts via Deployment specs |
+| **Service discovery** | Service name resolved via Compose's built-in network (`backend`) | Service name resolved via Kubernetes internal DNS (`backend`) |
+| **Exposing the frontend** | Port mapping (`8501:8501`) directly in `docker-compose.yml` | Dedicated NodePort `Service` object (`frontend-service.yaml`) |
+| **Exposing the backend** | Port mapping (`8000:8000`), reachable from host too | ClusterIP `Service`, reachable **only inside the cluster** |
+| **Self-healing** | Not built-in — a crashed container stays down unless restarted manually | Built-in — Deployment automatically recreates a crashed Pod |
+| **Setup complexity** | Simple, single command (`docker compose up`) | More steps involved (image loading, manifests, `kubectl apply`) |
+| **Best suited for** | Quick local development and demos | Practicing/learning cluster-style orchestration locally |
+| **Production readiness (in this project)** | Not intended for production | Only tested locally via Minikube — **not deployed to production** |
+
+In short: Docker Compose is used here for the simplest local run of the two services together, while the Kubernetes/Minikube setup demonstrates how the same application could be managed by a container orchestrator, with independent scaling, self-healing Pods, and explicit internal vs. external service exposure — all verified locally rather than in a live cloud environment.
+
+---
+
 ## ▶️ Usage
 
 1. Open `employee_satisfication_prediction.ipynb` in Jupyter Notebook.
@@ -427,6 +593,7 @@ Just like the local-build setup, Docker Compose automatically creates a shared n
 3. The trained model, encoders, and scaler are saved as `.pkl` files using Joblib.
 4. Use the prediction section of the notebook to input new employee details (department, age, experience, salary, work-life balance, manager support, and promotion status) and generate a predicted satisfaction rating (1–5), along with its corresponding label (e.g., "Very Dissatisfied" to "Highly Satisfied").
 5. Alternatively, once the app is running via Docker Compose (either built locally or pulled from Docker Hub), open the Streamlit frontend in your browser, enter the employee details in the form, and submit — the request is sent to the FastAPI backend, which returns the predicted satisfaction rating.
+6. Alternatively, deploy the application to a local Kubernetes cluster using Minikube (see **Kubernetes Deployment with Minikube** above), then run `minikube service frontend` to open the Streamlit UI and submit employee details the same way.
 
 ---
 
@@ -435,6 +602,7 @@ Just like the local-build setup, Docker Compose automatically creates a shared n
 - 📊 Use real organizational employee survey data
 - 🎛️ Perform hyperparameter tuning to further improve model performance
 - ☁️ Deploy the Dockerized application to a cloud platform (e.g., AWS) for public access
+- ☸️ Extend the current local Minikube setup to a managed cloud Kubernetes cluster (e.g., AKS, EKS, GKE) with an Ingress controller
 - 📈 Build a Power BI dashboard for HR analytics
 - 🔍 Add SHAP explainability for transparent, interpretable predictions
 - 🧠 Compare results against deep learning approaches
@@ -463,6 +631,8 @@ This project demonstrates how predictive modeling can directly support HR functi
 - Evaluating models using accuracy, classification reports, confusion matrices, and feature importance
 - Saving and reusing trained models for future predictions using Joblib
 - Understanding the complete, end-to-end Machine Learning pipeline from raw data to prediction
+- Containerizing a multi-service ML application with Docker and orchestrating it with Docker Compose
+- Deploying and testing the same containerized application on a local Kubernetes cluster using Minikube, including Deployments, Pods, ClusterIP, and NodePort Services
 
 ## 📸 Project Screenshots
 
